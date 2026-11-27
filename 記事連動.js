@@ -1,8 +1,11 @@
 /* かんもんノート記事ページ用：取材先3Dマップへのリンクと近くの取材記事 */
 (function(){var s=document.createElement('style');s.textContent=".kmap-box{margin:32px 0 8px;padding:20px;border:1px solid #d8e3e6;border-radius:10px;background:#f6fafb;color:#24363d;font-size:15px;line-height:1.7}\n.kmap-head{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-weight:700;font-size:16px}\n.kmap-head svg{flex:none;width:22px;height:22px;stroke:#1f7a8c;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}\n.kmap-btn{display:block;margin:0 0 16px;padding:12px 16px;border-radius:8px;background:#1f7a8c;color:#fff!important;text-align:center;font-weight:700;text-decoration:none!important}\n.kmap-btn:hover{opacity:.9}\n.kmap-sub{margin:4px 0 8px;font-size:13px;font-weight:700;color:#4b6168}\n.kmap-list{list-style:none;margin:0;padding:0}\n.kmap-list li{margin:0 0 10px;padding:0;list-style:none}\n.kmap-list li::before{display:none}\n.kmap-item{display:flex;gap:12px;align-items:center;text-decoration:none!important;color:#24363d!important}\n.kmap-item img{flex:none;width:72px;height:54px;object-fit:cover;border-radius:6px;background:#dfe9ec}\n.kmap-item span{display:block}\n.kmap-title{font-size:14px;line-height:1.5}\n.kmap-meta{font-size:12px;color:#5d7379}\n.kmap-note{margin:12px 0 0;font-size:12px;color:#5d7379}";document.head.appendChild(s);})();
 (function(){
+  /* 旧WordPress（body.postid-◯◯／.cps-post-main）と新サイト one site（article[data-post-id]／.p-article__content、2026-11-19移行）の両方に対応 */
   var m=document.body.className.match(/\bpostid-(\d+)\b/);
-  var main=document.querySelector('.cps-post-main');
+  var art=document.querySelector('[data-article-root][data-post-id]');
+  if(!m&&art&&/^\d+$/.test(art.getAttribute('data-post-id')))m=[null,art.getAttribute('data-post-id')];
+  var main=document.querySelector('.cps-post-main')||document.querySelector('[data-article-root] .p-article__content');
   if(!m||!main||!window.fetch)return;
   var BASE='https://map.kanmonnote.com/links/';
   function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
